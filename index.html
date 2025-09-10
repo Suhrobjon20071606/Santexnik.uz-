@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Ustalar — Santexnik xizmat</title>
+<style>
+  :root{ --bg:#0f1724; --card:#0b1220; --accent:#06b6d4; --muted:#94a3b8; --glass: rgba(255,255,255,0.03);}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;background:linear-gradient(180deg,#021428 0%, #071430 100%);color:#e6eef6;min-height:100vh;display:flex;flex-direction:column}
+  header{padding:24px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#042029;box-shadow:0 6px 20px rgba(7,18,28,0.6)}
+  h1{margin:0;font-size:20px}
+  main{flex:1;display:grid;grid-template-columns:1fr 420px;gap:28px;padding:20px;max-width:1200px;margin:0 auto;width:100%}
+  @media(max-width:980px){main{grid-template-columns:1fr;padding:16px} .right{order:2}}
+  .card{background:var(--card);border-radius:14px;padding:18px;box-shadow:0 8px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+  .hero{padding:28px 24px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);display:flex;flex-direction:column;gap:12px}
+  label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+  input[type="text"], input[type="tel"], textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:var(--glass);color:inherit;font-size:15px}
+  textarea{min-height:120px;resize:vertical}
+  .row{display:flex;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#7c3aed);color:#022;cursor:pointer;border:none;font-weight:600}
+  .mutebtn{background:none;border:1px solid rgba(255,255,255,0.04);color:var(--muted);padding:9px;border-radius:10px}
+  .right{position:sticky;top:20px;height:max-content}
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+  .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,0.03)}
+  footer{padding:18px 20px;border-top:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .contact{display:flex;flex-direction:column}
+  .phone{font-weight:700;color:var(--accent);text-decoration:none}
+  .owner{font-size:13px;color:var(--muted)}
+  .note{font-size:13px;color:var(--muted);margin-top:6px}
+  .small{font-size:12px;color:var(--muted)}
+  .status{margin-top:10px;font-size:13px;color:#cde;min-height:22px}
+  .premium-badge{background:linear-gradient(90deg,#ffd166,#ff7b00);color:#042029;padding:6px 10px;border-radius:999px;font-weight:700}
+  .form-actions{display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <div class="logo">SD</div>
+    <div>
+      <h1>Ustalar — Santexnik xizmat (Premium)</h1>
+      <div class="small">24/7 xizmat · Zamonaviy dizayn · Telegram orqali real-time zakaz</div>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="premium-badge">PREMIUM</div>
+    <a class="phone" href="tel:+998200007516" title="Qo'ng'iroq qilish">+998 20 000 75 16</a>
+  </div>
+</header>
+
+<main>
+  <section class="card hero">
+    <h2>Zakaz yuborish</h2>
+    <div class="small">Tez va oson — ma'lumotlar darhol Telegram botga yuboriladi.</div>
+
+    <form id="orderForm" onsubmit="sendOrder(event)">
+      <div style="margin-top:12px">
+        <label>Buyurtmachi ismi</label>
+        <input type="text" id="customerName" placeholder="Ism familya" required />
+      </div>
+
+      <div style="margin-top:12px" class="row">
+        <div style="flex:1">
+          <label>Telefon raqam</label>
+          <input type="tel" id="phone" placeholder="+998901234567" required />
+        </div>
+        <div style="width:160px">
+          <label>Ustaga xabar</label>
+          <select id="serviceType" style="width:100%;padding:12px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)">
+            <option value="Santexnika tamirlash">Santexnika tamirlash</option>
+            <option value="Sifon almashtirish">Sifon almashtirish</option>
+            <option value="Qaynatish/chuchuk suv">Qaynatish/chuchuk suv</option>
+            <option value="Boshqa">Boshqa</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label>Manzil (ixtiyoriy, brauzerdan geo olinadi)</label>
+        <input type="text" id="address" placeholder="Masalan: Mirobod tumani, ..."/>
+        <div class="small note">Agar "Manzilni aniqlash" tugmasini bossangiz, brauzer joylashuvni so'raydi va geo ma'lumot Telegramga yuboriladi.</div>
+        <div style="margin-top:8px">
+          <button type="button" class="mutebtn" onclick="getLocation()">Manzilni aniqlash</button>
+        </div>
+      </div>
+
+      <div style="margin-top:12px">
+        <label>Fayllar (ustaning ish jarayonidan suratlar) — bir nechta</label>
+        <input type="file" id="photos" accept="image/*" multiple />
+      </div>
+
+      <div style="margin-top:12px">
+        <label>Qo'shimcha izoh</label>
+        <textarea id="notes" placeholder="Qisqacha muammo tafsiloti ..."></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn" type="submit">Zakazni yuborish</button>
+        <button class="mutebtn" type="button" onclick="previewGallery()">Ko'rinish</button>
+        <div id="spinner" style="display:none" class="small">Yuborilmoqda...</div>
+      </div>
+
+      <div id="status" class="status"></div>
+    </form>
+
+    <div style="margin-top:18px">
+      <h3 style="margin:0 0 8px 0">Ish jarayoni galereyasi</h3>
+      <div id="preview" class="gallery"></div>
+    </div>
+  </section>
+
+  <aside class="right card">
+    <h3>Sahifa egasi</h3>
+    <div class="owner">JUMAMURATOV SUHROBJON</div>
+    <div class="note">24/7 xizmat. Telefon ustiga bosganda to'g'ridan-to'g'ri qo'ng'iroq amalga oshiriladi.</div>
+
+    <div style="margin-top:12px">
+      <h4 style="margin:0 0 8px 0">Tez aloqa</h4>
+      <a class="phone" href="tel:+998200007516">+998 20 000 75 16</a>
+      <div class="small note">Xabarlar Telegram bot orqali ham keladi.</div>
+    </div>
+
+    <div style="margin-top:14px">
+      <h4 style="margin:0 0 8px 0">Admin uchun</h4>
+      <div class="small">Bot token va Chat ID quyidagi HTML faylda o'rnatilishi kerak (PUT YOUR BOT TOKEN and CHAT ID):</div>
+      <pre class="small" style="background:rgba(255,255,255,0.02);padding:8px;border-radius:8px;margin-top:8px;color:var(--muted)"><code>const BOT_TOKEN = 'REPLACE_WITH_YOUR_BOT_TOKEN';
+const CHAT_ID = 'REPLACE_WITH_YOUR_CHAT_ID';</code></pre>
+    </div>
+  </aside>
+</main>
+
+<footer>
+  <div class="contact">
+    <div class="owner">JUMAMURATOV SUHROBJON</div>
+    <a class="phone" href="tel:+998200007516">+998 20 000 75 16</a>
+    <div class="small note">Sayt premium ko'rinishda va 24/7 ishlash uchun tayyorlandi.</div>
+  </div>
+  <div class="small">© <span id="year"></span> Ustalar — Santexnik xizmat</div>
+</footer>
+
+<script>
+/*
+IMPORTANT:
+- Replace BOT_TOKEN and CHAT_ID with your Telegram bot token and target chat id.
+- Some browsers may block direct requests to Telegram API due to CORS. If messages do not arrive,
+  you should run a tiny server-side proxy (example included in README inside the zip).
+*/
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const BOT_TOKEN = 'REPLACE_WITH_YOUR_BOT_TOKEN';
+const CHAT_ID = 'REPLACE_WITH_YOUR_CHAT_ID';
+
+const phoneInput = document.getElementById('phone');
+const nameInput = document.getElementById('customerName');
+const photosInput = document.getElementById('photos');
+const previewDiv = document.getElementById('preview');
+const statusDiv = document.getElementById('status');
+const spinner = document.getElementById('spinner');
+
+let lastLocation = null;
+
+function previewGallery(){
+  previewDiv.innerHTML = '';
+  const files = photosInput.files;
+  if(!files || files.length===0){ previewDiv.innerHTML='<div class="small">Hech qanday rasm yuklanmagan</div>'; return; }
+  for(const f of files){
+    const url = URL.createObjectURL(f);
+    const img = document.createElement('img');
+    img.src = url;
+    previewDiv.appendChild(img);
+  }
+}
+
+function getLocation(){
+  if(!navigator.geolocation){ alert('Brauzeringiz geo joylashuvni qo\'llab-quvvatlamaydi'); return; }
+  navigator.geolocation.getCurrentPosition((pos)=>{
+    lastLocation = pos.coords;
+    document.getElementById('address').value = `Lat: ${pos.coords.latitude.toFixed(6)}, Lon: ${pos.coords.longitude.toFixed(6)}`;
+    statusDiv.textContent = 'Manzil olingan.';
+  }, (err)=>{
+    alert('Joylashuvni olish muvaffaqiyatsiz: '+err.message);
+  }, {enableHighAccuracy:true, timeout:10000});
+}
+
+async function sendOrder(e){
+  e.preventDefault();
+  statusDiv.textContent = '';
+  spinner.style.display='inline-block';
+  const name = nameInput.value.trim();
+  const phone = phoneInput.value.trim();
+  const service = document.getElementById('serviceType').value;
+  const notes = document.getElementById('notes').value.trim();
+  const address = document.getElementById('address').value.trim();
+  const files = photosInput.files;
+
+  if(!name || !phone){ alert('Ism va telefon raqamni kiriting'); spinner.style.display='none'; return; }
+
+  // Build message
+  let text = `<b>Yangi zakaz</b>\n`;
+  text += `<b>Buyurtmachi:</b> ${escapeHtml(name)}\n`;
+  text += `<b>Telefon:</b> ${escapeHtml(phone)}\n`;
+  text += `<b>Xizmat:</b> ${escapeHtml(service)}\n`;
+  if(address) text += `<b>Manzil:</b> ${escapeHtml(address)}\n`;
+  if(notes) text += `<b>Izoh:</b> ${escapeHtml(notes)}\n`;
+  text += `<b>Sayt egasi:</b> JUMAMURATOV SUHROBJON\n`;
+  text += `<b>Vaqt:</b> ${new Date().toLocaleString()}\n`;
+
+  try{
+    // First send text message
+    await sendMessageToTelegram(text);
+
+    // If have location, send location message
+    if(lastLocation){
+      await sendLocationToTelegram(lastLocation.latitude, lastLocation.longitude);
+    }
+
+    // Send photos one by one
+    if(files && files.length>0){
+      for(const f of files){
+        await sendPhotoToTelegram(f, `${name} — ${phone}`);
+      }
+    }
+
+    statusDiv.textContent = 'Zakaz muvaffaqiyatli yuborildi.';
+    document.getElementById('orderForm').reset();
+    previewDiv.innerHTML = '';
+    lastLocation = null;
+  }catch(err){
+    console.error(err);
+    statusDiv.textContent = 'Xatolik: ' + err.message;
+    alert('Yuborishda xatolik yuz berdi. Console-da batafsil ma\'lumot bor.');
+  }finally{
+    spinner.style.display='none';
+  }
+}
+
+function escapeHtml(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+// Telegram send helpers
+async function sendMessageToTelegram(htmlText){
+  if(BOT_TOKEN.startsWith('REPLACE') || CHAT_ID.startsWith('REPLACE')){
+    throw new Error('BOT_TOKEN yoki CHAT_ID o\'rnatilmagan. HTML fayl ichidagi BOT_TOKEN va CHAT_ID ni o\'zgartiring.');
+  }
+  const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+  const body = {
+    chat_id: CHAT_ID,
+    text: htmlText,
+    parse_mode: 'HTML'
+  };
+  // Try to send via fetch
+  const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  if(!res.ok){
+    const text = await res.text();
+    throw new Error('sendMessage failed: ' + res.status + ' ' + text);
+  }
+  return res.json();
+}
+
+async function sendLocationToTelegram(lat, lon){
+  const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendLocation`;
+  const body = {chat_id: CHAT_ID, latitude: lat, longitude: lon};
+  const res = await fetch(url, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)});
+  if(!res.ok){
+    const text = await res.text();
+    throw new Error('sendLocation failed: ' + res.status + ' ' + text);
+  }
+  return res.json();
+}
+
+async function sendPhotoToTelegram(file, caption){
+  const url = `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
+  const fd = new FormData();
+  fd.append('chat_id', CHAT_ID);
+  fd.append('photo', file, file.name);
+  if(caption) fd.append('caption', caption);
+  const res = await fetch(url, {method:'POST', body:fd});
+  if(!res.ok){
+    const text = await res.text();
+    throw new Error('sendPhoto failed: ' + res.status + ' ' + text);
+  }
+  return res.json();
+}
+</script>
+</body>
+</html>
